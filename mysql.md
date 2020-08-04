@@ -14,4 +14,11 @@
  2.1 创建表（储存备份值）:test_bak <br/>
  2.2 联表更新：update test o  inner join test_bak oo on o.id = oo.id  set o.length=oo.length,o.width=oo.width,o.height=oo.height where o.mail_no in(
                select mail_no from test_bak) <br/>
+
+### Mybatis使用时问题
+1. 大于小于的转义：
+ ```
+ &lt; <  
+ &gt; >  
+```
   

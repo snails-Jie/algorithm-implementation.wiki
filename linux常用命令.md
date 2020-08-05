@@ -1,0 +1,1 @@
+1. 查找某个文件的位置：find / -name tnsnames.ora

@@ -21,4 +21,16 @@
  &lt; <  
  &gt; >  
 ```
+2. 批量更新
+```
+<update id="updateBatch"  parameterType="java.util.List">
+    <foreach collection="list" item="item" index="index" open="" close="" separator=";">
+        update xxx_table set
+            result_code = #{item.resultCode},result_content = #{item.resultContent},
+            last_time = #{item.lastTime},count = count+1
+        where tracking_no = #{item.trackingNo}
+    </foreach>
+</update>
+2.1 注意open、close、separator属性，其他用法：批量插入 open="(" close=")"  separator=","
+```
   

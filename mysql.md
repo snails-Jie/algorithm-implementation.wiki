@@ -16,12 +16,12 @@
                select mail_no from test_bak) <br/>
 
 ### Mybatis使用时问题
-1. 大于小于的转义：
+大于小于的转义：
  ```
  &lt; <  
  &gt; >  
 ```
-2. 批量更新
+批量更新
 ```
 <update id="updateBatch"  parameterType="java.util.List">
     <foreach collection="list" item="item" index="index" open="" close="" separator=";">
@@ -32,5 +32,19 @@
     </foreach>
 </update>
 2.1 注意open、close、separator属性，其他用法：批量插入 open="(" close=")"  separator=","
+```
+mybatis批量实现有则更新，无则插入
+```
+   <insert id="batchInsert">
+        INSERT INTO s_task_to_postal_statistic(push_type,`code`,wait_push_count,push_fail_count)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.pushType},#{item.code},#{item.waitPushCount},#{item.pushFailCount})
+        </foreach>
+        ON DUPLICATE KEY UPDATE
+        wait_push_count = values(wait_push_count),
+        push_fail_count = values(push_fail_count)
+    </insert>
+    1. 注意需要建立pushType和code的唯一索引
 ```
   

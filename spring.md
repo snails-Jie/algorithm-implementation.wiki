@@ -36,3 +36,53 @@ public class ServiceTest {
   1.1 通过@Before实现测试用例运行前初始化<br/>
   1.2 通过@After实现测试用例完成后清理<br/>
   1.3 参考：https://www.jianshu.com/p/83eadf7b352f<br/>
+
+#### Spring MVC
+##### 拦截器
+1. 执行顺序：filter -> Interceptor -> controller
+2. handleInterceptor拦截比filter更加精准，可以到达方法级别<br/>
+  2.1 preHandle是在进入controller之前执行，postHandle是在返回model渲染视图之前执行，afterCompletion是在request执行完成后执行的<br/>
+  2.2 拦截配置：
+    ```
+    public class MvcConfig implements WebMvcConfigurer{
+        	@Override
+        	public void addViewControllers(ViewControllerRegistry registry) {
+        		registry.addViewController("/").setViewName("forward:/WEB-INF/views/login.jsp");
+        		registry.setOrder(Ordered.HIGHEST_PRECEDENCE);
+        	}
+        
+        	@Override
+        	public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        		registry.addResourceHandler("/webapp/static/**").addResourceLocations("classpath:/webapp/static/");
+        	}
+        
+            @Override
+            public void addInterceptors(InterceptorRegistry registry) {
+                registry.addInterceptor(userInterceptor).addPathPatterns("/**").excludePathPatterns("/login/sub.do");
+            }
+    }
+    ```
+    2.3 被拦截后返回错误码
+    ```
+    public class UserInterceptor extends HandlerInterceptorAdapter {
+        public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+            PdaResponse pdaResult = new PdaResponse();
+            pdaResult.setSuccess(false);
+            pdaResult.setCode("-2");
+            pdaResult.setMessage("pdaNeedReLogin");
+            response.getOutputStream().write(JsonUtl.Object2Json(pdaResult).getBytes());
+            response.getOutputStream().close();
+            return false;
+        }
+    }
+    ```
+##### session
+1. getSession(boolean create):返回当前request中的HttpSession <br/>
+  -->如果当前reqeust中的HttpSession为null <br/>
+ （1）当create为true，就创建一个新的session <br/>
+ （2）当create为false,返回null<br/>
+2. HttpServletRequest.getSession(ture)等同于HttpServletRequest.getSession() <br/>
+  
+
+
+

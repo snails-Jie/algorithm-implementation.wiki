@@ -6,7 +6,7 @@
   （3） 字母：[a-zA-Z] <br/>
  2.2 是否包含：pattern.matcher("xxx").find() <br/>
  2.3 是否全部匹配：pattern.matcher("xxx").matches() <br/>
-   
+ 2.4 查看是否包含区分大小写：Pattern padPattern = Pattern.compile(Pattern.quote("pda"),Pattern.CASE_INSENSITIVE) <br/>
  
 ### 跳出多层循环
 ```

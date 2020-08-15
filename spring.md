@@ -91,7 +91,22 @@ public class ServiceTest {
    (1)对请求的HttpServletRequest ，HttpServletResponse 对进行包装 <br/>
    (2)调用 filterChain.doFilter(strategyRequest, strategyResponse)往后传递<br/>
      --> 获得session的话，得到的将会是Spring Session 提供的 HttpServletSession实例 <br/>
- 3.3 org.springframework.session.SessionRepository定义了创建、保存、删除以及检索session的方法 <br/>
+ 3.3 SessionRepositoryFilter$SessionRepositoryRequestWrapper#getSession方法分析<br/>
+    ```
+     1. S requestedSession = getRequestedSession();
+       1.1 List<String> sessionIds = SessionRepositoryFilter.this.httpSessionIdResolver
+           						                                .resolveSessionIds(this);
+          (1)httpSessionIdResolver分为CookieHttpSessionIdResolver和HeaderHttpSessionIdResolver
+             --> 分别从cookie或者头部获取sessionId
+       1.2 S session = SessionRepositoryFilter.this.sessionRepository
+          							                    .findById(sessionId);
+          -->通过sessionId在存储里查找session
+     2. 如果根据sessionId没有找到sesssion并且create参数为true，则新建
+       --> S session = SessionRepositoryFilter.this.sessionRepository.createSession();
+    ```
+   
+   
+   
  
   
   

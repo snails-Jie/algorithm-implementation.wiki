@@ -90,7 +90,8 @@ public class ServiceTest {
  ![Session过滤器执行流程分析](img/SessionRepositoryFilter的调用流程.png)
    (1)对请求的HttpServletRequest ，HttpServletResponse 对进行包装 <br/>
    (2)调用 filterChain.doFilter(strategyRequest, strategyResponse)往后传递<br/>
-     --> 获得session的话，得到的将会是Spring Session 提供的 HttpServletSession实例
+     --> 获得session的话，得到的将会是Spring Session 提供的 HttpServletSession实例 <br/>
+ 3.3 org.springframework.session.SessionRepository定义了创建、保存、删除以及检索session的方法 <br/>
  
   
   

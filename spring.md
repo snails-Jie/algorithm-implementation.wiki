@@ -91,6 +91,7 @@ public class ServiceTest {
    (1)对请求的HttpServletRequest ，HttpServletResponse 对进行包装 <br/>
    (2)调用 filterChain.doFilter(strategyRequest, strategyResponse)往后传递<br/>
      --> 获得session的话，得到的将会是Spring Session 提供的 HttpServletSession实例 <br/>
+  （3）整个过滤器链执行完后，提交session:wrappedRequest.commitSession(); <br/>
  3.3 SessionRepositoryFilter$SessionRepositoryRequestWrapper#getSession方法分析<br/>
     ```
      1. S requestedSession = getRequestedSession();

@@ -82,6 +82,17 @@ public class ServiceTest {
  （1）当create为true，就创建一个新的session <br/>
  （2）当create为false,返回null<br/>
 2. HttpServletRequest.getSession(ture)等同于HttpServletRequest.getSession() <br/>
+3. session原理图<br/>
+![session原理图](https://img2018.cnblogs.com/blog/1168971/201904/1168971-20190426160703288-530962273.png)
+ 3.1 注册过滤器代理<br/>
+ ![tomcat注册过滤器代理](img/tomcat注册过滤器代理.png)
+ 3.2 Session过滤器执行流程分析<br/>
+ ![Session过滤器执行流程分析](img/SessionRepositoryFilter的调用流程.png)
+   (1)对请求的HttpServletRequest ，HttpServletResponse 对进行包装 <br/>
+   (2)调用 filterChain.doFilter(strategyRequest, strategyResponse)往后传递<br/>
+     --> 获得session的话，得到的将会是Spring Session 提供的 HttpServletSession实例
+ 
+  
   
 
 

@@ -24,3 +24,6 @@ labe:for (int i=0;i<10;i++){
 }
 
 ```
+
+### 获取请求路径
+![](https://img-blog.csdn.net/20180125111649869?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvZmVsaTUyMGxqZg==/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)

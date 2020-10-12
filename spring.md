@@ -1,3 +1,12 @@
+
+#### 通过命令行读取参数
+1. java -jar xxx.jar  aaa  bbb cccc <br/>
+  1.1 通过main方法的参数获取 <br/>
+  1.2 或者通过ApplicationArguments注入获取<br/>
+2. java -jar xxx.jar --a1=aaa --b1=bbb <br/>
+  2.1 可以通过@Value("${a1}"） 获取<br/>
+  
+  
 #### 测试用例
 pom文件引入jar包
 ```

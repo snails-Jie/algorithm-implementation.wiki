@@ -16,5 +16,8 @@
 2. 修改配置文件后重新加载: nginx -s reload <br/>
 
 #### 遇到的问题
-1. session失效
-   
+1. session失效<br/>
+   1.1 尝试的解决方案（待解决） <br/>
+    (1) 语法 proxy_cookie_path path replacement; <br/>
+    (2) 语法 proxy_set_header field value; <br/>
+    

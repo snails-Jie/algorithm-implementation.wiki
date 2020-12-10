@@ -83,6 +83,56 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-->AopUtils#canApply(Pointcut pc, Class<?> targetClass, boolean hasIntroductions)<br/>
        (2) extendAdvisors(eligibleAdvisors); //添加一个默认的advisor，执行时用到
 #### 创建代理对象示例
+```
+1. 接口
+    public interface UserService {
+        public void findUser();
+    }
+2. 实现类
+    public class UserServiceImpl implements UserService {
+        @Override
+        public void findUser() {
+            System.out.println("findUser...");
+        }
+    }
+3. 2个增强
+    // 前置增强
+    public class LogBeforeAdvice implements MethodBeforeAdvice {
+        @Override
+        public void before(Method method, Object[] args, Object target) throws Throwable {
+            System.out.println("before log...");
+        }
+    }
+    
+    // 后置增强
+    public class LogAfterAdvice implements AfterReturningAdvice {
+        @Override
+        public void afterReturning(Object returnValue, Method method, Object[] args, Object target) throws Throwable {
+            System.out.println("after log...");
+        }
+    }
+
+4. 测试
+    public class UserServiceImplImplTest {
+        @Test
+        public void findUser() {
+    
+            // 1. 创建代理工厂
+            ProxyFactory factory = new ProxyFactory();
+            // 2. 设置代理目标对象
+            factory.setTarget(new UserServiceImpl());
+            // 3. 设置接口
+            factory.setInterfaces(new Class[]{UserService.class});
+            // 4. 设置增强
+            factory.addAdvice(new LogBeforeAdvice());
+            factory.addAdvice(new LogAfterAdvice());
+            // 5. 获取代理对象
+            UserService userService = (UserService) factory.getProxy();
+    
+            userService.findUser();
+        }
+    }
+```
 
 
  
